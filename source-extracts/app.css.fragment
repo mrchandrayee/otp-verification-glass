@@ -1,0 +1,17 @@
+/* Readable app.css fragment shown in the recording.
+   The complete project styling lives in ../app.css. */
+
+/* real glass: ONE blur, and
+   never on anything that fades */
+.sheet {
+  background: var(--glass-floor);
+  backdrop-filter: blur(26px) saturate(170%);
+}
+
+/* the turn itself is the reveal */
+.slot.is-ok .slot__ok {
+  opacity: 1;
+}
+.slot.is-ok .slot__digit {
+  color: var(--ok-lift);
+}

@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#07111f">
+  <title>OTP Verification Glass — Component 276</title>
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div><div class="ambient ambient-c"></div>
+  <header class="browser-bar">
+    <div class="lights"><i></i><i></i><i></i></div>
+    <div class="browser-title">OTP Verification Glass <b>— TSX · CSS · TS</b></div>
+    <div class="browser-path">localhost / silica</div>
+  </header>
+  <main class="stage">
+    <div class="component-tag">COMPONENT · 276</div>
+    <h1>OTP Verification <span>Glass</span></h1>
+    <section class="sheet" aria-live="polite">
+      <div class="handle"></div>
+      <div id="verifyView">
+        <h2>Verify your number</h2>
+        <p class="subtitle">Enter the 4-digit code we sent to <strong>+1 415 ••• 0142.</strong></p>
+        <div class="otp-slots" id="otpSlots" role="group" aria-label="Four digit verification code">
+          <input class="slot focused" inputmode="numeric" autocomplete="one-time-code" maxlength="1" aria-label="Digit 1">
+          <input class="slot" inputmode="numeric" maxlength="1" aria-label="Digit 2">
+          <input class="slot" inputmode="numeric" maxlength="1" aria-label="Digit 3">
+          <input class="slot" inputmode="numeric" maxlength="1" aria-label="Digit 4">
+        </div>
+        <div class="message">
+          <div class="message-icon">▢</div>
+          <div class="message-copy"><small>MESSAGE · OTP</small><span><b id="messageCode">4719</b> is your verification code.</span></div>
+          <button id="fillBtn" class="fill-btn">Fill</button>
+        </div>
+        <p class="hint">Type it, paste it, or let the message fill it — <b>4719</b> is the good one.</p>
+        <p class="error" id="error"></p>
+      </div>
+      <div class="success-view hidden" id="successView">
+        <div class="success-mark">✓</div>
+        <h2>Verified successfully</h2>
+        <p class="subtitle">Your number has been verified.</p>
+        <div class="success-slots" id="successSlots"></div>
+        <p class="verified-label">✓ Verified number</p>
+        <button class="continue-btn" id="continueBtn">Continue <span>→</span></button>
+      </div>
+    </section>
+    <div class="creator"><span>@</span>_code_and_chill_</div>
+  </main>
+  <footer class="code-dock">
+    <article class="code-card pink"><h3><i></i> App.tsx</h3><pre><code>&lt;label className="slot"&gt;
+  &lt;span className="slot__body"/&gt;
+  {/* mint glass, shown while
+      the box is edge-on */}
+  &lt;span className="slot__ok"/&gt;
+  &lt;input inputMode="numeric"
+    autoComplete="one-time-code" /&gt;
+  &lt;span className="slot__win"&gt;
+    &lt;span className="slot__digit"/&gt;
+    &lt;span className="slot__scan"/&gt;
+  &lt;/span&gt;
+&lt;/label&gt;</code></pre></article>
+    <article class="code-card blue"><h3><i></i> app.css</h3><pre><code>/* real glass: ONE blur, and
+   never on anything that fades */
+.sheet {
+  background: var(--glass-floor);
+  backdrop-filter:
+    blur(26px) saturate(170%);
+}
+
+/* the turn itself is the reveal */
+.slot.is-ok .slot__ok {
+  opacity: 1;
+}
+.slot.is-ok .slot__digit {
+  color: var(--ok-lift);
+}</code></pre></article>
+    <article class="code-card yellow"><h3><i></i> otp.ts</h3><pre><code>// half a turn up to edge-on…
+const up = slot.animate([
+  { transform: turn(0, 0) },
+  { transform: turn(-12, 90) },
+], { duration: 210,
+     delay: i * 130 });
+
+// swap while it can't be seen
+// and land the other half mint
+await up.finished;
+slot.classList.add('is-ok');
+slot.animate([
+  { transform: turn(-12, -90) },
+  { transform: turn(0, 0) },
+], 460);</code></pre></article>
+  </footer>
+  <script src="otp.js"></script>
+</body>
+</html>
